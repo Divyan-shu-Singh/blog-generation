@@ -57,5 +57,5 @@ class GraphBuilder:
     
 ## for laggraph studio
 
-# llm = GroqLLM().get_llm()
-# graph = GraphBuilder(llm= llm).setup_graph(usecase= "")
+llm = GroqLLM().get_llm()
+graph = GraphBuilder(llm= llm).setup_graph(usecase= "language")

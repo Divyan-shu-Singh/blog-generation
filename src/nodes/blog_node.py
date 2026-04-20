@@ -36,13 +36,14 @@ class BlogNode:
                             {blog_content} 
                             """
                             
-        blog_content = state["blog"].content
+        blog_content = state["blog"]["content"]
+
         messages = [
-            HumanMessage(traslation_prompt.format(current_language = state["current_language"]), blog_content = blog_content)
+            HumanMessage(traslation_prompt.format(current_language = state["current_language"], blog_content = blog_content))
         ]
         translated_content = self.llm.with_structured_output(Blog).invoke(messages)
         
-        return {"blog" : {"title": translated_content["title"], "content": translated_content["content"]}}
+        return {"blog" : {"title": translated_content.title, "content": translated_content.content}}
     
     def route_decision(self, state : BlogState):
         if state["current_language"] == "hindi":
